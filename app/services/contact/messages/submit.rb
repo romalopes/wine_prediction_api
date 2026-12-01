@@ -64,6 +64,10 @@ module Contact
         ContactMessages::Recipients.emails.each do |recipient|
           ContactMessages::EmailJob.perform_later(message.id, recipient)
         end
+
+        # Submitter confirmation (if email provided)
+        ContactMessages::ConfirmationJob.perform_later(message.id) if message.email.present?
+
         ContactMessages::NotifyStaffJob.perform_later(message.id)
 
         Rails.logger.info("[Contact::Messages::Submit] message #{message.id} accepted")

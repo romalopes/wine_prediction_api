@@ -28,6 +28,19 @@ class ContactMessagesMailer < ApplicationMailer
     )
   end
 
+  # Sends a confirmation to the person who submitted the contact form.
+  def confirmation(contact_message_id)
+    @contact_message = ContactMessage.find(contact_message_id)
+    @contact_type_label = @contact_message.contact_type.tr("_", " ")
+    @submitted_at = @contact_message.created_at.utc.strftime("%Y-%m-%d %H:%M UTC")
+    @inbox_url = "#{EmailVerification.frontend_url}/settings/contact-messages/#{@contact_message.id}"
+
+    mail(
+      to: @contact_message.email,
+      subject: "We received your message — #{sanitized_subject}"
+    )
+  end
+
   private
 
   # Subject lines must never contain raw newlines (header injection).

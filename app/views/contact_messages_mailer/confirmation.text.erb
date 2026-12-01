@@ -1,0 +1,23 @@
+We received your message
+=========================
+Hello <%= @contact_message.name %>,
+Thank you for reaching out to us. We've received your <%= @contact_type_label %> message and our team will get back to you as soon as possible.
+Your message details:
+- Category: <%= @contact_type_label %>
+- Subject: <%= @contact_message.subject %>
+- Submitted: <%= @submitted_at %>
+- Reference: #<%= @contact_message.id %>
+Your message:
+<%= @contact_message.message %>
+---
+If you need to add any additional information, please reply to this email or reference #<%= @contact_message.id %> in any future correspondence.
+---
+🍷 Create an account for a better experience
+By creating a free Wine Words account, you can:
+• Track all your contact messages in one place
+• View and manage your wine submissions
+• Save your favorite wines and tasting notes
+• Access exclusive content
+Create your free account: <%= EmailVerification.frontend_url %>/auth/register?email=<%= ERB::Util.url_encode(@contact_message.email) %>
+Already have an account? Sign in: <%= EmailVerification.frontend_url %>/auth/login?email=<%= ERB::Util.url_encode(@contact_message.email) %>
+— The Wine Words Team
